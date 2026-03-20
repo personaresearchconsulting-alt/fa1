@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subtes FA - Persona Research</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #0a192f; --accent: #c5a059; --ivory: #fdfaf5; --white: #ffffff; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--ivory); margin: 0; padding: 0; }
+
+        /* Area Gambar Soal yang Tetap Diam di Atas */
+        .fixed-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--white);
+            border-bottom: 4px solid var(--accent);
+            z-index: 1000;
+            text-align: center;
+            padding: 10px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .fixed-header img {
+            max-width: 95%;
+            max-height: 40vh; /* Mengambil 40% tinggi layar */
+            border-radius: 8px;
+        }
+
+        /* Area Daftar Jawaban yang Bisa di-Scroll */
+        .scroll-content {
+            margin-top: 45vh; /* Memberi jarak agar tidak tertutup gambar di atas */
+            padding: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .q-row {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .q-no {
+            font-weight: 700;
+            color: var(--primary);
+            width: 40px;
+        }
+        .opt-group {
+            display: flex;
+            gap: 8px;
+        }
+        .opt-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .opt-btn.active {
+            background: var(--primary);
+            color: var(--accent);
+            border-color: var(--primary);
+        }
+
+        .btn-finish {
+            background: var(--primary);
+            color: var(--accent);
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="fixed-header">
+    <div style="font-size: 0.7rem; font-weight: 700; color: #888; margin-bottom: 5px;">LIHAT GAMBAR DI BAWAH INI UNTUK MENJAWAB</div>
+    <img src="assets/fa/soal_fa_1.jpg" alt="Soal FA 117-128">
+</div>
+
+<div class="scroll-content">
+    <div id="answer-sheet"></div>
+    <button class="btn-finish" onclick="kirimJawaban()">SELESAIKAN SUBTES FA</button>
+</div>
+
+<script>
+    const start = 117;
+    const end = 128;
+    const userAnswers = {};
+
+    function renderLJK() {
+        const container = document.getElementById('answer-sheet');
+        let html = '';
+        for (let i = start; i <= end; i++) {
+            html += `
+                <div class="q-row">
+                    <div class="q-no">${i}</div>
+                    <div class="opt-group">
+                        ${['A','B','C','D','E'].map(opt => `
+                            <button class="opt-btn btn-${i}" id="opt-${i}-${opt}" onclick="pilih('${i}', '${opt}')">${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        container.innerHTML = html;
+    }
+
+    function pilih(no, val) {
+        userAnswers[no] = val;
+        // Reset warna tombol di baris tersebut
+        document.querySelectorAll(`.btn-${no}`).forEach(btn => btn.classList.remove('active'));
+        // Aktifkan tombol yang dipilih
+        document.getElementById(`opt-${no}-${val}`).classList.add('active');
+    }
+
+    function kirimJawaban() {
+        const jumlah = Object.keys(userAnswers).length;
+        if(confirm(`Anda baru menjawab ${jumlah} soal. Yakin ingin mengakhiri?`)) {
+            alert("Jawaban tersimpan. RW: " + hitungSkor());
+        }
+    }
+
+    function hitungSkor() {
+        // Kunci jawaban (A=117, C=118, dst sesuai kunci IST)
+        const kunci = {117:"A", 118:"C", 119:"B", 120:"A", 121:"D", 122:"B", 123:"B", 124:"E", 125:"C", 126:"C", 127:"C", 128:"D"};
+        let skor = 0;
+        for(let no in kunci) {
+            if(userAnswers[no] === kunci[no]) skor++;
+        }
+        return skor;
+    }
+
+    renderLJK();
+</script>
+
+</body>
+</html>

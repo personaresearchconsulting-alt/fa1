@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard CAT - Persona Research & Consulting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a192f; /* Midnight Navy */
+            --accent: #c5a059;  /* Gold */
+            --ivory: #fdfaf5;   /* Ivory */
+            --white: #ffffff;
+            --dark-gold: #9e7e45;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--ivory);
+            color: var(--primary);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: var(--accent);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            color: var(--white);
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(197, 160, 89, 0.2);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            margin: 0 0 10px 0;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .btn-start {
+            background-color: var(--primary);
+            color: var(--accent);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            border: 2px solid var(--accent);
+            transition: 0.3s;
+        }
+
+        .card:hover .btn-start {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            border-top: 3px solid var(--accent);
+            font-size: 0.8rem;
+        }
+
+        .wa-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .logo-text { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 class="logo-text">Persona Research & Consulting</h1>
+    <div class="tagline">Psychology Bureau & Professional Assessment</div>
+</header>
+
+<div class="container">
+    <div class="grid">
+        <a href="fa1.html" class="card">
+            <h3>Subtes FA</h3>
+            <p>Tes Potensi Akademik: Figural Analysis & Spasial Dasar.</p>
+            <div class="btn-start">Mulai Tes</div>
+        </a>
+
+        <div class="card" style="opacity: 0.6; cursor: not-allowed;">
+            <h3>Subtes Lainnya</h3>
+            <p>Segera Hadir: Tes Kepribadian & Psikotes Polri/TNI.</p>
+            <div class="btn-start" style="border-color: #ccc; color: #ccc;">Locked</div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 Persona Research & Consulting. All Rights Reserved.<br>
+    Contact Support: <a href="https://wa.me/6287742515786" class="wa-link">0877 425 5786</a>
+</footer>
+
+</body>
+</html>
